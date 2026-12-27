@@ -32,6 +32,23 @@ internal class Day01Solver(IEnumerable<string> lines) : ISolver
 
     public string SolveSecondChallenge()
     {
-        return "1";
+        var ids = _lines.Select(line => int.Parse(line));
+        var countPerId = ids.Distinct().ToDictionary(id => id, _ => 0);
+        foreach (var id in ids)
+        {
+            countPerId[id]++;
+        }
+        var restult = 1;
+        var multiplyCount = 0;
+        while (multiplyCount < NUMBER_OF_IDS_TO_MULTIPLY)
+        {
+            var kvpWithSmallestCount = countPerId.MinBy(kvp => kvp.Value);
+            Console.WriteLine($"Id: {kvpWithSmallestCount.Key}, Count: {kvpWithSmallestCount.Value}");
+            countPerId.Remove(kvpWithSmallestCount.Key);
+            restult *= kvpWithSmallestCount.Key;
+            multiplyCount++;
+        }
+
+        return restult.ToString();
     }
 }
