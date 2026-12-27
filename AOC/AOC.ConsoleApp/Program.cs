@@ -1,3 +1,25 @@
-﻿Console.WriteLine("Hello, World!");
+﻿
+using AOC.ConsoleApp.Day01;
 
+var lines = ReadLines("../../../Day01/input.txt");
+//var lines = ReadLines("../../../Day08/input_small.txt");
 
+ISolver solver = new Day01Solver(lines);
+
+Console.WriteLine($"Solution 1: {solver.SolveFirstChallenge()}");
+
+Console.WriteLine($"Solution 2: {solver.SolveSecondChallenge()}");
+
+static IEnumerable<string> ReadLines(string fileName)
+{
+    var lines = new List<string>();
+
+    var reader = new StreamReader(fileName);
+    while (reader.ReadLine() is string line)
+    {
+        lines.Add(line);
+    }
+    reader.Close();
+
+    return lines;
+}
