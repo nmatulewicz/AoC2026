@@ -1,4 +1,6 @@
-﻿namespace AOC.ConsoleApp.Day02;
+﻿using System.Text;
+
+namespace AOC.ConsoleApp.Day02;
 
 internal class Day02Solver(IEnumerable<string> lines) : ISolver
 {
@@ -17,7 +19,24 @@ internal class Day02Solver(IEnumerable<string> lines) : ISolver
 
     public string SolveSecondChallenge()
     {
-        return "TODO";
+        var countPerColor = Enum.GetValues<Color>().ToDictionary(color => color, color => _program.Count(c => c == color));
+        var order = "rvbgyo";
+        var optimizedProgramStringBuilder = new StringBuilder();
+        //var order = new List<Color>() { Color.Red, Color.Violet, Color.Blue, Color.Green, Color.Yellow, Color.Orange };
+        foreach (var colorChar in order)
+        {
+            optimizedProgramStringBuilder.Append(colorChar, countPerColor[ToColor(colorChar)]);
+        }
+        var optimizedProgram = optimizedProgramStringBuilder.ToString().Select(ToColor);
+
+        // run optimized program and return distance from start
+        var startPosition = new Position { Color = Color.Red, DistanceFromStart = 0 };
+        var currentPosition = startPosition;
+        foreach (var color in optimizedProgram)
+        {
+            currentPosition = currentPosition.GetNextPosition(color);
+        }
+        return currentPosition.DistanceFromStart.ToString();
     }
 
     private static Color ToColor(char ch)
