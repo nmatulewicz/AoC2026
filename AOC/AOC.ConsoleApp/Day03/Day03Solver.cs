@@ -27,7 +27,7 @@ internal class Day03Solver : ISolver
             var leftBottomCorners = treeCoordinates.Where(rdc => rdc.Column == leftTopCorner.Column 
                                                                && rdc.Row > leftTopCorner.Row);
             foreach(var leftBottomCorner in leftBottomCorners)
-            if (SquareExists(leftTopCorner, leftBottomCorner, Map))
+            if (SquareExists(leftTopCorner, leftBottomCorner))
             {
                 squareCount++;
             }
@@ -37,16 +37,38 @@ internal class Day03Solver : ISolver
 
     public string SolveSecondChallenge()
     {
-        return "TODO";
+        var squareCount = 0;
+        var treeCoordinates = Map.Where(kvp => kvp.Value == Content.Tree).Select(kvp => kvp.Key)!;
+
+        foreach (var leftTopCorner in treeCoordinates)
+        {
+            var leftBottomCorners = treeCoordinates.Where(rdc => rdc.Column <= leftTopCorner.Column
+                                                               && rdc.Row > leftTopCorner.Row);
+            foreach (var leftBottomCorner in leftBottomCorners)
+                if (SquareExists_Part2(leftTopCorner, leftBottomCorner))
+                {
+                    squareCount++;
+                }
+        }
+        return squareCount.ToString();
     }
 
-    private bool SquareExists(Coordinate leftTopCorner, Coordinate leftBottomCorner, Dictionary<Coordinate, Content> map)
+    private bool SquareExists(Coordinate leftTopCorner, Coordinate leftBottomCorner)
     {
         var distanceBetweenCorners = leftBottomCorner.Row - leftTopCorner.Row;
         var rightTopCorner = new Coordinate { Column = leftTopCorner.Column + distanceBetweenCorners, Row = leftTopCorner.Row };
         var rightBottomCorner = new Coordinate { Column = rightTopCorner.Column, Row = leftBottomCorner.Row };
-        return map.TryGetValue(rightTopCorner, out Content rtcContent) && rtcContent == Content.Tree
-            && map.TryGetValue(rightBottomCorner, out Content rbcContent) && rbcContent == Content.Tree;
+        return Map.TryGetValue(rightTopCorner, out Content rtcContent) && rtcContent == Content.Tree
+            && Map.TryGetValue(rightBottomCorner, out Content rbcContent) && rbcContent == Content.Tree;
+    }
+    private bool SquareExists_Part2(Coordinate leftTopCorner, Coordinate leftBottomCorner)
+    {
+        var rowDeltaBetweenCorners = leftBottomCorner.Row - leftTopCorner.Row;
+        var columnDeltaBetweenCorners = leftTopCorner.Column - leftBottomCorner.Column;
+        var rightTopCorner = new Coordinate { Column = leftTopCorner.Column + rowDeltaBetweenCorners, Row = leftTopCorner.Row + columnDeltaBetweenCorners };
+        var rightBottomCorner = new Coordinate { Column = rightTopCorner.Column - columnDeltaBetweenCorners, Row = rightTopCorner.Row + rowDeltaBetweenCorners };
+        return Map.TryGetValue(rightTopCorner, out Content rtcContent) && rtcContent == Content.Tree
+            && Map.TryGetValue(rightBottomCorner, out Content rbcContent) && rbcContent == Content.Tree;
     }
 
     private static Dictionary<Coordinate, Content> FillMap(string[] lines)
