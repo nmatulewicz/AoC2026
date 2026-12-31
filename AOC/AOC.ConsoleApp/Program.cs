@@ -1,10 +1,10 @@
 ﻿
-using AOC.ConsoleApp.Day03;
+using AOC.ConsoleApp.Day04;
 
-var lines = ReadLines("../../../Day03/input.txt");
+var lines = ReadLines("../../../Day04/input.txt");
 //var lines = ReadLines("../../../Day08/input_small.txt");
 
-ISolver solver = new Day03Solver(lines);
+ISolver solver = new Day04Solver(lines);
 
 Console.WriteLine($"Solution 1: {solver.SolveFirstChallenge()}");
 
