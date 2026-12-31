@@ -1,10 +1,13 @@
-﻿namespace AOC.ConsoleApp.Day04;
+﻿using System.Text;
+
+namespace AOC.ConsoleApp.Day04;
 
 internal class Day04Solver(IEnumerable<string> lines) : ISolver
 {
-    private readonly IEnumerable<string> barcodes = lines;
+    private readonly IEnumerable<string> lines = lines;
     public string SolveFirstChallenge()
     {
+        var barcodes = lines;
         var totalRequiredInstructions = 0;
         foreach(var barcode in barcodes)
         {
@@ -15,7 +18,14 @@ internal class Day04Solver(IEnumerable<string> lines) : ISolver
 
     public string SolveSecondChallenge()
     {
-        return "TODO";
+        var barcodeBuilder = new StringBuilder();
+        foreach(var line in lines)
+        {
+            barcodeBuilder.Append(line);
+        }
+        var barcode = barcodeBuilder.ToString();
+        var requiredInstructions = GetMinimumNumberOfInstructions(barcode);
+        return requiredInstructions.ToString();
     }
 
     private int GetMinimumNumberOfInstructions(string barcode)
