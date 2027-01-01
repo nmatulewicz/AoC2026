@@ -44,7 +44,26 @@ internal class Day05Solver(IEnumerable<string> _) : ISolver
 
     public string SolveSecondChallenge()
     {
-        return "3";
+        var allResults = new HashSet<string>() { "0" };
+        var newResults = new Queue<string>();
+        newResults.Enqueue("0");
+        
+        while (newResults.Count > 0)
+        {
+            var newResultsAdded = 0;
+            var result = newResults.Dequeue();
+            foreach (var instruction in Buttons)
+            {
+                var newResult = instruction.ApplyTo(result);
+                if (newResult.Length < 5 && !allResults.Contains(newResult))
+                {
+                    allResults.Add(newResult);
+                    newResults.Enqueue(newResult);
+                    newResultsAdded++;
+                }
+            }
+        }
+        return allResults.Sum(int.Parse).ToString();
     }
 
 
